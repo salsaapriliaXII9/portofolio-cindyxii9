@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website Portofolio Pribadi Cindy Khaerany Arifin - Penulis, Seniman, dan Kreator">
+  <meta name="keywords" content="Cindy Khaerany Arifin, penulis, portofolio, seniman">
+  <meta name="author" content="Cindy Khaerany Arifin">
+  <title>Cindy Khaerany Arifin - Portofolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --bg-primary: #FDF8F3;
+      --bg-secondary: #FFFFFF;
+      --text-primary: #3D2314;
+      --accent-primary: #C9A86C;
+      --accent-secondary: #8B6914;
+    }
+    
+    .dark {
+      --bg-primary: #1A1410;
+      --bg-secondary: #2D2319;
+      --text-primary: #F5EDE4;
+      --accent-primary: #D4AF37;
+      --accent-secondary: #C9A86C;
+    }
+    
+    * {
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    
+    .font-heading {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    
+    .font-body {
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .bg-primary { background-color: var(--bg-primary); }
+    .bg-secondary { background-color: var(--bg-secondary); }
+    .text-primary { color: var(--text-primary); }
+    .text-accent { color: var(--accent-primary); }
+    .text-accent-secondary { color: var(--accent-secondary); }
+    .border-accent { border-color: var(--accent-primary); }
+    .bg-accent { background-color: var(--accent-primary); }
+    .bg-accent-secondary { background-color: var(--accent-secondary); }
+    
+    .hero-gradient {
+      background: linear-gradient(135deg, 
+        rgba(201, 168, 108, 0.1) 0%, 
+        rgba(139, 105, 20, 0.05) 50%,
+        rgba(201, 168, 108, 0.1) 100%);
+    }
+    
+    .dark .hero-gradient {
+      background: linear-gradient(135deg, 
+        rgba(212, 175, 55, 0.15) 0%, 
+        rgba(201, 168, 108, 0.1) 50%,
+        rgba(212, 175, 55, 0.15) 100%);
+    }
+    
+    .gold-shimmer {
+      background: linear-gradient(90deg, 
+        var(--accent-primary) 0%, 
+        #E8D5A3 50%, 
+        var(--accent-primary) 100%);
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse-gold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 108, 0.4); }
+      50% { box-shadow: 0 0 20px 10px rgba(201, 168, 108, 0); }
+    }
+    
+    .animate-fade-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .animate-fade-left {
+      animation: fadeInLeft 0.8s ease-out forwards;
+    }
+    
+    .animate-fade-right {
+      animation: fadeInRight 0.8s ease-out forwards;
+    }
+    
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .animate-pulse-gold {
+      animation: pulse-gold 2s ease-in-out infinite;
+    }
+    
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    
+    .parallax-slow { transform: translateY(calc(var(--scroll) * 0.1)); }
+    .parallax-medium { transform: translateY(calc(var(--scroll) * 0.2)); }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(201, 168, 108, 0.2);
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-primary);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .scrollbar-thin::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+    }
+    
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: var(--accent-primary);
+      border-radius: 3px;
+    }
+    
+    .video-modal {
+      backdrop-filter: blur(10px);
+    }
+    
+    .chatbot-bubble {
+      animation: bounce 2s ease-in-out infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    
+    .counter-number {
+      font-variant-numeric: tabular-nums;
+    }
+    
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(201, 168, 108, 0.2);
+    }
+    
+    .dark .glass-effect {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    
+    .quill-icon {
+      filter: drop-shadow(0 2px 4px rgba(201, 168, 108, 0.3));
+    }
+    
+    .section-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .section-hidden {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(201, 168, 108, 0.2);
+    }
+    
+    .toast {
+      animation: slideIn 0.3s ease-out;
+    }
+    
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full bg-primary text-primary font-body overflow-x-hidden">
+  <div id="app-wrapper" class="h-full overflow-auto scrollbar-thin"><!-- Navbar -->
+   <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-secondary/95 backdrop-blur-md shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex justify-between items-center h-16 sm:h-20"><!-- Logo --> <a href="#beranda" class="flex items-center gap-2 sm:gap-3">
+       <svg class="w-8 h-8 sm:w-10 sm:h-10 text-accent quill-icon animate-float" viewbox="0 0 24 24" fill="currentColor"><path d="M21.17 2.06A1 1 0 0019.44 1.6a22.82 22.82 0 00-12.59 7.23 21.55 21.55 0 00-5.23 10.32 1 1 0 00.46 1.07 1 1 0 001.14-.08 15.82 15.82 0 013.65-2.21 1 1 0 00.6-.73 1 1 0 00-.24-.9 3.16 3.16 0 01-.35-.48 9.28 9.28 0 011.76-3.53A15.14 15.14 0 0118 6.87a1 1 0 00.9-.56 1 1 0 00-.11-1.05 11.27 11.27 0 00-4.32-3.7 1 1 0 00-.81 0 1 1 0 00-.51.63 4.45 4.45 0 00.71 4.11 12.73 12.73 0 00-6.33 4.82 11.09 11.09 0 00-1.91 4.09 13.51 13.51 0 00-2.13 1.23 1 1 0 00-.32 1.29 1 1 0 001.19.46 20.47 20.47 0 014.93-1.23 1 1 0 00.82-.68 7.36 7.36 0 012.33-3.56 10.86 10.86 0 015.92-2.77 1 1 0 00.82-.68 8.6 8.6 0 00-1.09-6.01z" />
+       </svg><span class="font-heading text-xl sm:text-2xl font-bold text-primary">Cindy<span class="text-accent">.</span></span> </a> <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center gap-8"><a href="#beranda" class="nav-link text-primary font-medium hover:text-accent transition-colors">Beranda</a> <a href="#tentang" class="nav-link text-primary font-medium hover:text-accent transition-colors">Tentang</a> <a href="#statistik" class="nav-link text-primary font-medium hover:text-accent transition-colors">Statistik</a> <a href="#kontak" class="nav-link text-primary font-medium hover:text-accent transition-colors">Kontak</a>
+      </div><!-- Right Actions -->
+      <div class="flex items-center gap-3 sm:gap-4"><!-- Dark Mode Toggle --> <button id="theme-toggle" class="p-2 rounded-full bg-primary hover:bg-accent/20 transition-all duration-300" aria-label="Toggle tema">
+        <svg id="sun-icon" class="w-5 h-5 sm:w-6 sm:h-6 text-accent hidden" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z" />
+        </svg>
+        <svg id="moon-icon" class="w-5 h-5 sm:w-6 sm:h-6 text-accent" fill="currentColor" viewbox="0 0 24 24"><path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd" />
+        </svg></button> <!-- Mobile Menu Button --> <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-primary hover:bg-accent/20 transition-colors" aria-label="Menu">
+        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg></button>
+      </div>
+     </div><!-- Mobile Menu -->
+     <div id="mobile-menu" class="md:hidden hidden pb-4">
+      <div class="flex flex-col gap-3 pt-4 border-t border-accent/20"><a href="#beranda" class="text-primary font-medium hover:text-accent transition-colors py-2">Beranda</a> <a href="#tentang" class="text-primary font-medium hover:text-accent transition-colors py-2">Tentang</a> <a href="#statistik" class="text-primary font-medium hover:text-accent transition-colors py-2">Statistik</a> <a href="#kontak" class="text-primary font-medium hover:text-accent transition-colors py-2">Kontak</a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Main Content with Sidebar -->
+   <div class="flex"><!-- Sidebar (Desktop Only) -->
+    <aside id="sidebar" class="hidden lg:flex fixed left-0 top-20 bottom-0 w-16 flex-col items-center py-8 bg-secondary/50 backdrop-blur-sm border-r border-accent/10 z-40">
+     <div class="flex flex-col gap-6"><!-- Social Links --> <a href="https://instagram.com/cndykha" target="_blank" rel="noopener noreferrer" class="p-3 rounded-full bg-primary hover:bg-accent/20 transition-all duration-300 group" aria-label="Instagram">
+       <svg class="w-5 h-5 text-primary group-hover:text-accent transition-colors" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+       </svg></a> <a href="mailto:cindykhasi@gmail.com" class="p-3 rounded-full bg-primary hover:bg-accent/20 transition-all duration-300 group" aria-label="Email">
+       <svg class="w-5 h-5 text-primary group-hover:text-accent transition-colors" fill="currentColor" viewbox="0 0 24 24"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z" /> <path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z" />
+       </svg></a>
+     </div><!-- Scroll Progress -->
+     <div class="mt-auto mb-4">
+      <div class="w-1 h-20 bg-primary/30 rounded-full overflow-hidden">
+       <div id="scroll-progress" class="w-full bg-accent transition-all duration-150" style="height: 0%"></div>
+      </div>
+     </div>
+    </aside><!-- Main Content Area -->
+    <main class="flex-1 lg:ml-16"><!-- Hero Section -->
+     <section id="beranda" class="relative min-h-screen flex items-center justify-center hero-gradient pt-20 overflow-hidden"><!-- Decorative Elements -->
+      <div class="absolute inset-0 overflow-hidden pointer-events-none">
+       <div class="absolute top-20 left-10 w-32 h-32 bg-accent/10 rounded-full blur-3xl parallax-slow"></div>
+       <div class="absolute bottom-20 right-10 w-48 h-48 bg-accent/10 rounded-full blur-3xl parallax-medium"></div>
+       <div class="absolute top-1/2 left-1/4 w-2 h-2 bg-accent rounded-full animate-pulse"></div>
+       <div class="absolute top-1/3 right-1/3 w-3 h-3 bg-accent/50 rounded-full animate-pulse delay-300"></div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 relative z-10">
+       <div class="text-center"><!-- Profile Avatar -->
+        <div class="mb-8 animate-fade-up">
+         <div class="relative inline-block">
+          <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-gradient-to-br from-accent to-accent-secondary p-1 animate-pulse-gold">
+           <div class="w-full h-full rounded-full bg-secondary flex items-center justify-center">
+            <svg class="w-16 h-16 sm:w-20 sm:h-20 text-accent" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
+            </svg>
+           </div>
+          </div><!-- Decorative Ring -->
+          <div class="absolute -inset-2 border-2 border-accent/30 rounded-full animate-spin" style="animation-duration: 20s;"></div>
+         </div>
+        </div><!-- Hero Text -->
+        <h1 id="hero-title" class="font-heading text-4xl sm:text-5xl md:text-7xl font-bold text-primary mb-4 animate-fade-up delay-100">Cindy Khaerany Arifin</h1>
+        <p id="hero-subtitle" class="text-lg sm:text-xl md:text-2xl text-primary/70 mb-8 animate-fade-up delay-200 font-light"><span class="gold-shimmer font-semibold">Penulis</span> • Seniman • Kreator</p>
+        <p class="max-w-2xl mx-auto text-base sm:text-lg text-primary/60 mb-10 animate-fade-up delay-300 leading-relaxed">Menuangkan imajinasi dalam kata-kata dan goresan warna. Selamat datang di dunia kreativitas saya.</p><!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up delay-400"><a href="#tentang" class="px-8 py-4 bg-accent text-white font-medium rounded-full hover:bg-accent-secondary transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-accent/30"> Kenali Saya </a> <button id="video-btn" class="px-8 py-4 border-2 border-accent text-accent font-medium rounded-full hover:bg-accent hover:text-white transition-all duration-300 flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z" />
+          </svg> Lihat Video </button>
+        </div><!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+         <svg class="w-6 h-6 text-accent/50" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+         </svg>
+        </div>
+       </div>
+      </div>
+     </section><!-- About Section -->
+     <section id="tentang" class="py-16 sm:py-24 bg-secondary relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+       <div class="text-center mb-12 sm:mb-16"><span class="text-accent font-medium text-sm uppercase tracking-widest">Profil</span>
+        <h2 id="about-title" class="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-primary mt-2">Tentang Saya</h2>
+        <div class="w-20 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+       </div>
+       <div class="grid md:grid-cols-2 gap-8 lg:gap-12"><!-- Education -->
+        <div class="card-hover bg-primary rounded-2xl p-6 sm:p-8 border border-accent/10">
+         <div class="flex items-center gap-4 mb-6">
+          <div class="p-3 bg-accent/10 rounded-xl">
+           <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+           </svg>
+          </div>
+          <h3 class="font-heading text-2xl font-bold text-primary">Pendidikan</h3>
+         </div>
+         <div class="space-y-4">
+          <div class="flex gap-4 items-start group">
+           <div class="flex flex-col items-center">
+            <div class="w-3 h-3 bg-accent rounded-full group-hover:scale-125 transition-transform"></div>
+            <div class="w-0.5 h-full bg-accent/30"></div>
+           </div>
+           <div class="pb-6"><span class="text-accent font-medium text-sm">2023 - Sekarang</span>
+            <h4 class="font-semibold text-primary mt-1">SMAN 1 Subang</h4>
+            <p class="text-primary/60 text-sm">Pendidikan menengah atas</p>
+           </div>
+          </div>
+          <div class="flex gap-4 items-start group">
+           <div class="flex flex-col items-center">
+            <div class="w-3 h-3 bg-accent/70 rounded-full group-hover:scale-125 transition-transform"></div>
+            <div class="w-0.5 h-full bg-accent/30"></div>
+           </div>
+           <div class="pb-6"><span class="text-accent/70 font-medium text-sm">2020 - 2023</span>
+            <h4 class="font-semibold text-primary mt-1">SMPN 3 Subang</h4>
+            <p class="text-primary/60 text-sm">Pendidikan menengah pertama</p>
+           </div>
+          </div>
+          <div class="flex gap-4 items-start group">
+           <div class="flex flex-col items-center">
+            <div class="w-3 h-3 bg-accent/50 rounded-full group-hover:scale-125 transition-transform"></div>
+           </div>
+           <div><span class="text-accent/50 font-medium text-sm">2014 - 2020</span>
+            <h4 class="font-semibold text-primary mt-1">SDN Dangdeur 2</h4>
+            <p class="text-primary/60 text-sm">Pendidikan dasar</p>
+           </div>
+          </div>
+         </div>
+        </div><!-- Hobbies -->
+        <div class="card-hover bg-primary rounded-2xl p-6 sm:p-8 border border-accent/10">
+         <div class="flex items-center gap-4 mb-6">
+          <div class="p-3 bg-accent/10 rounded-xl">
+           <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+           </svg>
+          </div>
+          <h3 class="font-heading text-2xl font-bold text-primary">Kegemaran</h3>
+         </div>
+         <div class="grid grid-cols-2 gap-4">
+          <div class="group p-4 bg-secondary rounded-xl hover:bg-accent/10 transition-all duration-300 cursor-default">
+           <div class="text-3xl mb-2">
+            🎨
+           </div>
+           <h4 class="font-semibold text-primary">Menggambar</h4>
+           <p class="text-primary/60 text-sm">Sketsa &amp; ilustrasi</p>
+          </div>
+          <div class="group p-4 bg-secondary rounded-xl hover:bg-accent/10 transition-all duration-300 cursor-default">
+           <div class="text-3xl mb-2">
+            🖼️
+           </div>
+           <h4 class="font-semibold text-primary">Melukis</h4>
+           <p class="text-primary/60 text-sm">Kanvas &amp; digital</p>
+          </div>
+          <div class="group p-4 bg-secondary rounded-xl hover:bg-accent/10 transition-all duration-300 cursor-default">
+           <div class="text-3xl mb-2">
+            🎬
+           </div>
+           <h4 class="font-semibold text-primary">Menonton Film</h4>
+           <p class="text-primary/60 text-sm">Sinema &amp; series</p>
+          </div>
+          <div class="group p-4 bg-secondary rounded-xl hover:bg-accent/10 transition-all duration-300 cursor-default">
+           <div class="text-3xl mb-2">
+            🎮
+           </div>
+           <h4 class="font-semibold text-primary">Gaming</h4>
+           <p class="text-primary/60 text-sm">Game online</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Statistics Section -->
+     <section id="statistik" class="py-16 sm:py-24 bg-primary relative overflow-hidden">
+      <div class="absolute inset-0 hero-gradient"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+       <div class="text-center mb-12"><span class="text-accent font-medium text-sm uppercase tracking-widest">Pencapaian</span>
+        <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-primary mt-2">Statistik</h2>
+        <div class="w-20 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+       </div>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="text-center p-6 bg-secondary rounded-2xl card-hover">
+         <div class="text-4xl sm:text-5xl font-heading font-bold text-accent counter-number" data-target="10">
+          0
+         </div>
+         <div class="text-sm text-primary/60 mt-2">
+          Tahun Menggambar
+         </div>
+        </div>
+        <div class="text-center p-6 bg-secondary rounded-2xl card-hover">
+         <div class="text-4xl sm:text-5xl font-heading font-bold text-accent counter-number" data-target="50">
+          0
+         </div>
+         <div class="text-sm text-primary/60 mt-2">
+          Karya Dibuat
+         </div>
+        </div>
+        <div class="text-center p-6 bg-secondary rounded-2xl card-hover">
+         <div class="text-4xl sm:text-5xl font-heading font-bold text-accent counter-number" data-target="100">
+          0
+         </div>
+         <div class="text-sm text-primary/60 mt-2">
+          Film Ditonton
+         </div>
+        </div>
+        <div class="text-center p-6 bg-secondary rounded-2xl card-hover">
+         <div class="text-4xl sm:text-5xl font-heading font-bold text-accent counter-number" data-target="999">
+          0
+         </div>
+         <div class="text-sm text-primary/60 mt-2">
+          Jam Bermain Game
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Contact Section -->
+     <section id="kontak" class="py-16 sm:py-24 bg-secondary">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+       <div class="text-center mb-12"><span class="text-accent font-medium text-sm uppercase tracking-widest">Hubungi</span>
+        <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-primary mt-2">Kontak Saya</h2>
+        <div class="w-20 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+       </div>
+       <div class="grid md:grid-cols-2 gap-8 lg:gap-12"><!-- Contact Info -->
+        <div class="space-y-6">
+         <div class="card-hover bg-primary rounded-2xl p-6 border border-accent/10">
+          <h3 class="font-heading text-xl font-bold text-primary mb-6">Mari Terhubung</h3>
+          <div class="space-y-4"><a href="mailto:cindykhasi@gmail.com" class="flex items-center gap-4 p-4 bg-secondary rounded-xl hover:bg-accent/10 transition-colors group">
+            <div class="p-3 bg-accent/10 rounded-lg group-hover:bg-accent/20 transition-colors">
+             <svg class="w-6 h-6 text-accent" fill="currentColor" viewbox="0 0 24 24"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z" /> <path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z" />
+             </svg>
+            </div>
+            <div>
+             <div class="text-sm text-primary/60">
+              Email
+             </div>
+             <div class="text-primary font-medium">
+              cindykhasi@gmail.com
+             </div>
+            </div></a> <a href="https://instagram.com/cndykha" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 bg-secondary rounded-xl hover:bg-accent/10 transition-colors group">
+            <div class="p-3 bg-accent/10 rounded-lg group-hover:bg-accent/20 transition-colors">
+             <svg class="w-6 h-6 text-accent" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+             </svg>
+            </div>
+            <div>
+             <div class="text-sm text-primary/60">
+              Instagram
+             </div>
+             <div class="text-primary font-medium">
+              @cndykha
+             </div>
+            </div></a>
+          </div>
+         </div>
+        </div><!-- Contact Form -->
+        <div class="card-hover bg-primary rounded-2xl p-6 sm:p-8 border border-accent/10">
+         <h3 class="font-heading text-xl font-bold text-primary mb-6">Kirim Pesan</h3>
+         <form id="contact-form" class="space-y-4">
+          <div><label for="name" class="block text-sm font-medium text-primary mb-2">Nama</label> <input type="text" id="name" name="name" required class="w-full px-4 py-3 bg-secondary border border-accent/20 rounded-xl text-primary placeholder-primary/40 focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all" placeholder="Nama lengkap Anda">
+          </div>
+          <div><label for="email" class="block text-sm font-medium text-primary mb-2">Email</label> <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-secondary border border-accent/20 rounded-xl text-primary placeholder-primary/40 focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all" placeholder="email@contoh.com">
+          </div>
+          <div><label for="message" class="block text-sm font-medium text-primary mb-2">Pesan</label> <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 bg-secondary border border-accent/20 rounded-xl text-primary placeholder-primary/40 focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all resize-none" placeholder="Tulis pesan Anda di sini..."></textarea>
+          </div><button type="submit" id="submit-btn" class="w-full py-4 bg-accent text-white font-medium rounded-xl hover:bg-accent-secondary transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-accent/30 flex items-center justify-center gap-2"> <span>Kirim Pesan</span>
+           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+           </svg></button>
+         </form>
+         <div id="form-status" class="mt-4 text-center hidden"></div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Footer -->
+     <footer class="bg-primary border-t border-accent/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+       <div class="text-center"><!-- Logo -->
+        <div class="flex items-center justify-center gap-2 mb-6">
+         <svg class="w-8 h-8 text-accent" viewbox="0 0 24 24" fill="currentColor"><path d="M21.17 2.06A1 1 0 0019.44 1.6a22.82 22.82 0 00-12.59 7.23 21.55 21.55 0 00-5.23 10.32 1 1 0 00.46 1.07 1 1 0 001.14-.08 15.82 15.82 0 013.65-2.21 1 1 0 00.6-.73 1 1 0 00-.24-.9 3.16 3.16 0 01-.35-.48 9.28 9.28 0 011.76-3.53A15.14 15.14 0 0118 6.87a1 1 0 00.9-.56 1 1 0 00-.11-1.05 11.27 11.27 0 00-4.32-3.7 1 1 0 00-.81 0 1 1 0 00-.51.63 4.45 4.45 0 00.71 4.11 12.73 12.73 0 00-6.33 4.82 11.09 11.09 0 00-1.91 4.09 13.51 13.51 0 00-2.13 1.23 1 1 0 00-.32 1.29 1 1 0 001.19.46 20.47 20.47 0 014.93-1.23 1 1 0 00.82-.68 7.36 7.36 0 012.33-3.56 10.86 10.86 0 015.92-2.77 1 1 0 00.82-.68 8.6 8.6 0 00-1.09-6.01z" />
+         </svg><span class="font-heading text-xl font-bold text-primary">Cindy Khaerany Arifin</span>
+        </div><!-- Quote -->
+        <p id="footer-quote" class="text-primary/60 italic mb-6 font-heading text-lg">"Mudah-mudahan Tuhan meridai daun penaku."</p><!-- Social Links -->
+        <div class="flex justify-center gap-4 mb-8"><a href="https://instagram.com/cndykha" target="_blank" rel="noopener noreferrer" class="p-3 bg-secondary rounded-full hover:bg-accent/20 transition-colors group">
+          <svg class="w-5 h-5 text-primary group-hover:text-accent transition-colors" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+          </svg></a> <a href="mailto:cindykhasi@gmail.com" class="p-3 bg-secondary rounded-full hover:bg-accent/20 transition-colors group">
+          <svg class="w-5 h-5 text-primary group-hover:text-accent transition-colors" fill="currentColor" viewbox="0 0 24 24"><path d="M1.5 8.67v8.58a3 3 0 003 3h15a3 3 0 003-3V8.67l-8.928 5.493a3 3 0 01-3.144 0L1.5 8.67z" /> <path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z" />
+          </svg></a>
+        </div><!-- Copyright -->
+        <p class="text-primary/50 text-sm">© 2025 Cindy Khaerany Arifin. Semua hak dilindungi.</p>
+       </div>
+      </div>
+     </footer>
+    </main>
+   </div><!-- Video Modal -->
+   <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center video-modal bg-black/80">
+    <div class="relative w-full max-w-4xl mx-4 bg-secondary rounded-2xl overflow-hidden shadow-2xl"><button id="close-video" class="absolute top-4 right-4 z-10 p-2 bg-primary/80 rounded-full hover:bg-accent transition-colors">
+      <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+     <div class="aspect-video bg-primary flex items-center justify-center">
+      <div class="text-center p-8">
+       <div class="text-6xl mb-4">
+        🎬
+       </div>
+       <h3 class="font-heading text-2xl font-bold text-primary mb-2">Video Perkenalan</h3>
+       <p class="text-primary/60">Video akan segera tersedia</p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Chatbot Widget -->
+   <div id="chatbot" class="fixed bottom-6 right-6 z-50">
+    <div id="chat-window" class="hidden absolute bottom-16 right-0 w-80 sm:w-96 bg-secondary rounded-2xl shadow-2xl border border-accent/20 overflow-hidden">
+     <div class="bg-accent p-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+        <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
+        </svg>
+       </div>
+       <div>
+        <h4 class="font-semibold text-white">Asisten Cindy</h4><span class="text-white/70 text-xs">Online</span>
+       </div>
+      </div><button id="close-chat" class="p-1 hover:bg-white/20 rounded-full transition-colors">
+       <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+     <div id="chat-messages" class="h-72 overflow-y-auto p-4 space-y-4 bg-primary">
+      <div class="flex gap-3">
+       <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center flex-shrink-0">
+        <svg class="w-4 h-4 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
+        </svg>
+       </div>
+       <div class="bg-secondary p-3 rounded-2xl rounded-tl-none max-w-[80%]">
+        <p class="text-primary text-sm">Halo! 👋 Selamat datang di website Cindy. Ada yang bisa saya bantu?</p>
+       </div>
+      </div>
+     </div>
+     <div class="p-4 bg-secondary border-t border-accent/10">
+      <div class="flex gap-2"><input type="text" id="chat-input" class="flex-1 px-4 py-2 bg-primary border border-accent/20 rounded-xl text-primary placeholder-primary/40 text-sm focus:border-accent focus:ring-1 focus:ring-accent/20" placeholder="Ketik pesan..."> <button id="send-chat" class="p-2 bg-accent rounded-xl hover:bg-accent-secondary transition-colors">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+        </svg></button>
+      </div>
+     </div>
+    </div><button id="chat-toggle" class="chatbot-bubble w-14 h-14 bg-accent rounded-full shadow-lg hover:bg-accent-secondary transition-all duration-300 flex items-center justify-center hover:scale-110">
+     <svg class="w-7 h-7 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z" />
+     </svg></button>
+   </div><!-- Toast Container -->
+   <div id="toast-container" class="fixed top-24 right-4 z-50 space-y-2"></div>
+  </div>
+  <script>
+    // Configuration
+    const defaultConfig = {
+      hero_title: 'Cindy Khaerany Arifin',
+      hero_subtitle: 'Penulis • Seniman • Kreator',
+      about_title: 'Tentang Saya',
+      footer_quote: '"Mudah-mudahan Tuhan meridai daun penaku."',
+      background_color: '#FDF8F3',
+      surface_color: '#FFFFFF',
+      text_color: '#3D2314',
+      primary_action_color: '#C9A86C',
+      secondary_action_color: '#8B6914'
+    };
+    
+    let config = { ...defaultConfig };
+    let contactMessages = [];
+    let recordCount = 0;
+    
+    // Element SDK initialization
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          updateUI();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.background_color || defaultConfig.background_color,
+              set: (value) => {
+                cfg.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => cfg.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                cfg.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (value) => {
+                cfg.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => cfg.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                cfg.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => cfg.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                cfg.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['hero_title', cfg.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', cfg.hero_subtitle || defaultConfig.hero_subtitle],
+          ['about_title', cfg.about_title || defaultConfig.about_title],
+          ['footer_quote', cfg.footer_quote || defaultConfig.footer_quote]
+        ])
+      });
+    }
+    
+    // Data SDK initialization
+    const dataHandler = {
+      onDataChanged(data) {
+        contactMessages = data;
+        recordCount = data.length;
+      }
+    };
+    
+    if (window.dataSdk) {
+      window.dataSdk.init(dataHandler);
+    }
+    
+    // Update UI based on config
+    function updateUI() {
+      // Update text content
+      const heroTitle = document.getElementById('hero-title');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      const aboutTitle = document.getElementById('about-title');
+      const footerQuote = document.getElementById('footer-quote');
+      
+      if (heroTitle) heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+      if (heroSubtitle) {
+        const subtitle = config.hero_subtitle || defaultConfig.hero_subtitle;
+        heroSubtitle.innerHTML = subtitle.replace('Penulis', '<span class="gold-shimmer font-semibold">Penulis</span>');
+      }
+      if (aboutTitle) aboutTitle.textContent = config.about_title || defaultConfig.about_title;
+      if (footerQuote) footerQuote.textContent = config.footer_quote || defaultConfig.footer_quote;
+      
+      // Update colors via CSS variables
+      const root = document.documentElement;
+      if (!root.classList.contains('dark')) {
+        root.style.setProperty('--bg-primary', config.background_color || defaultConfig.background_color);
+        root.style.setProperty('--bg-secondary', config.surface_color || defaultConfig.surface_color);
+        root.style.setProperty('--text-primary', config.text_color || defaultConfig.text_color);
+        root.style.setProperty('--accent-primary', config.primary_action_color || defaultConfig.primary_action_color);
+        root.style.setProperty('--accent-secondary', config.secondary_action_color || defaultConfig.secondary_action_color);
+      }
+    }
+    
+    // Theme Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const sunIcon = document.getElementById('sun-icon');
+    const moonIcon = document.getElementById('moon-icon');
+    const html = document.documentElement;
+    
+    themeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      sunIcon.classList.toggle('hidden');
+      moonIcon.classList.toggle('hidden');
+    });
+    
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+    
+    // Scroll Progress
+    const scrollProgress = document.getElementById('scroll-progress');
+    const appWrapper = document.getElementById('app-wrapper');
+    
+    appWrapper.addEventListener('scroll', () => {
+      const scrollTop = appWrapper.scrollTop;
+      const scrollHeight = appWrapper.scrollHeight - appWrapper.clientHeight;
+      const progress = (scrollTop / scrollHeight) * 100;
+      scrollProgress.style.height = `${progress}%`;
+      
+      // Update CSS variable for parallax
+      document.documentElement.style.setProperty('--scroll', scrollTop);
+    });
+    
+    // Counter Animation
+    function animateCounter(element) {
+      const target = parseInt(element.dataset.target);
+      const duration = 2000;
+      const start = 0;
+      const startTime = performance.now();
+      
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(start + (target - start) * easeOut);
+        
+        element.textContent = current.toLocaleString();
+        
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          element.textContent = target.toLocaleString();
+        }
+      }
+      
+      requestAnimationFrame(update);
+    }
+    
+    // Intersection Observer for animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (entry.target.classList.contains('counter-number')) {
+            animateCounter(entry.target);
+          }
+          entry.target.classList.add('section-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    
+    document.querySelectorAll('.counter-number').forEach(el => observer.observe(el));
+    
+    // Video Modal
+    const videoBtn = document.getElementById('video-btn');
+    const videoModal = document.getElementById('video-modal');
+    const closeVideo = document.getElementById('close-video');
+    
+    videoBtn.addEventListener('click', () => {
+      videoModal.classList.remove('hidden');
+      videoModal.classList.add('flex');
+    });
+    
+    closeVideo.addEventListener('click', () => {
+      videoModal.classList.add('hidden');
+      videoModal.classList.remove('flex');
+    });
+    
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) {
+        videoModal.classList.add('hidden');
+        videoModal.classList.remove('flex');
+      }
+    });
+    
+    // Chatbot
+    const chatToggle = document.getElementById('chat-toggle');
+    const chatWindow = document.getElementById('chat-window');
+    const closeChat = document.getElementById('close-chat');
+    const chatInput = document.getElementById('chat-input');
+    const sendChat = document.getElementById('send-chat');
+    const chatMessages = document.getElementById('chat-messages');
+    
+    const botResponses = {
+      'halo': 'Halo! Senang bertemu dengan Anda! 😊 Ada yang bisa saya bantu tentang Cindy?',
+      'siapa': 'Cindy Khaerany Arifin adalah seorang penulis dan seniman berbakat dari Subang. Ia memiliki hobi menggambar, melukis, menonton film, dan bermain game online.',
+      'kontak': 'Anda bisa menghubungi Cindy melalui:\n📧 Email: cindykhasi@gmail.com\n📸 Instagram: @cndykha',
+      'pendidikan': 'Cindy menempuh pendidikan di:\n• SDN Dangdeur 2 (2014-2020)\n• SMPN 3 Subang (2020-2023)\n• SMAN 1 Subang (2023-sekarang)',
+      'hobi': 'Hobi Cindy meliputi:\n🎨 Menggambar\n🖼️ Melukis\n🎬 Menonton film\n🎮 Bermain game online',
+      'default': 'Terima kasih atas pertanyaannya! Anda bisa bertanya tentang:\n• Siapa Cindy?\n• Kontak\n• Pendidikan\n• Hobi'
+    };
+    
+    function addMessage(text, isUser = false) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `flex gap-3 ${isUser ? 'flex-row-reverse' : ''}`;
+      
+      const avatar = document.createElement('div');
+      avatar.className = `w-8 h-8 ${isUser ? 'bg-accent-secondary' : 'bg-accent'} rounded-full flex items-center justify-center flex-shrink-0`;
+      avatar.innerHTML = isUser 
+        ? '<svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>'
+        : '<svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>';
+      
+      const bubble = document.createElement('div');
+      bubble.className = `bg-secondary p-3 rounded-2xl ${isUser ? 'rounded-tr-none' : 'rounded-tl-none'} max-w-[80%]`;
+      bubble.innerHTML = `<p class="text-primary text-sm whitespace-pre-line">${text}</p>`;
+      
+      messageDiv.appendChild(avatar);
+      messageDiv.appendChild(bubble);
+      chatMessages.appendChild(messageDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    
+    function getBotResponse(message) {
+      const lowerMessage = message.toLowerCase();
+      
+      if (lowerMessage.includes('halo') || lowerMessage.includes('hai') || lowerMessage.includes('hi')) {
+        return botResponses['halo'];
+      } else if (lowerMessage.includes('siapa') || lowerMessage.includes('tentang')) {
+        return botResponses['siapa'];
+      } else if (lowerMessage.includes('kontak') || lowerMessage.includes('hubungi') || lowerMessage.includes('email') || lowerMessage.includes('instagram')) {
+        return botResponses['kontak'];
+      } else if (lowerMessage.includes('pendidikan') || lowerMessage.includes('sekolah') || lowerMessage.includes('kuliah')) {
+        return botResponses['pendidikan'];
+      } else if (lowerMessage.includes('hobi') || lowerMessage.includes('kesukaan') || lowerMessage.includes('suka')) {
+        return botResponses['hobi'];
+      }
+      
+      return botResponses['default'];
+    }
+    
+    function handleChatSend() {
+      const message = chatInput.value.trim();
+      if (!message) return;
+      
+      addMessage(message, true);
+      chatInput.value = '';
+      
+      setTimeout(() => {
+        const response = getBotResponse(message);
+        addMessage(response);
+      }, 500);
+    }
+    
+    chatToggle.addEventListener('click', () => {
+      chatWindow.classList.toggle('hidden');
+    });
+    
+    closeChat.addEventListener('click', () => {
+      chatWindow.classList.add('hidden');
+    });
+    
+    sendChat.addEventListener('click', handleChatSend);
+    
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        handleChatSend();
+      }
+    });
+    
+    // Toast notification
+    function showToast(message, type = 'success') {
+      const toastContainer = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast p-4 rounded-xl shadow-lg ${type === 'success' ? 'bg-green-500' : 'bg-red-500'} text-white flex items-center gap-3`;
+      
+      const icon = type === 'success' 
+        ? '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>'
+        : '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>';
+      
+      toast.innerHTML = `${icon}<span>${message}</span>`;
+      toastContainer.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(100%)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+    
+    // Contact Form
+    const contactForm = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('submit-btn');
+    
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      if (recordCount >= 999) {
+        showToast('Maaf, penyimpanan pesan sudah penuh.', 'error');
+        return;
+      }
+      
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      
+      if (!name || !email || !message) {
+        showToast('Mohon lengkapi semua field.', 'error');
+        return;
+      }
+      
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Mengirim...</span>';
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create({
+          name,
+          email,
+          message,
+          createdAt: new Date().toISOString()
+        });
+        
+        if (result.isOk) {
+          showToast('Pesan berhasil dikirim! Terima kasih.');
+          contactForm.reset();
+        } else {
+          showToast('Gagal mengirim pesan. Silakan coba lagi.', 'error');
+        }
+      } else {
+        showToast('Pesan berhasil dikirim! Terima kasih.');
+        contactForm.reset();
+      }
+      
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<span>Kirim Pesan</span><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>';
+    });
+    
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          const navHeight = document.getElementById('navbar').offsetHeight;
+          const targetPosition = targetElement.offsetTop - navHeight;
+          
+          appWrapper.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // Initialize UI
+    updateUI();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c9338abe43be9cc',t:'MTc3MDMwMzAzOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
